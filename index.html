@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevPulse Task Studio</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1>DevPulse Task Studio</h1>
+          <p class="subtitle">Local-first Kanban &amp; Focus Workspace</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box" aria-label="Filter tasks">
+          <input id="searchInput" type="search" placeholder="Filter tasks or tags..." />
+        </label>
+        <select id="priorityFilter" aria-label="Filter by priority">
+          <option value="all">All Priorities</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <button id="exportBtn" class="btn btn-ghost" type="button">Export JSON</button>
+        <label class="btn btn-ghost file-btn">
+          Import JSON
+          <input id="importInput" type="file" accept="application/json" hidden />
+        </label>
+        <button id="themeBtn" class="btn btn-ghost" type="button" aria-label="Toggle theme">Theme</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel-bar" aria-label="Quick add and focus timer">
+        <form id="taskForm" class="task-form">
+          <input id="taskTitle" type="text" placeholder="Add task title (e.g. Refactor ESP-NOW packet parser)..." required maxlength="100" />
+          <input id="taskTag" type="text" placeholder="Tag (e.g. firmware)" maxlength="24" />
+          <select id="taskPriority" aria-label="Task priority">
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+          <button class="btn btn-primary" type="submit">+ Add Task</button>
+        </form>
+
+        <div class="pomodoro-card" aria-label="Focus timer">
+          <div>
+            <span class="pomo-label">Focus Timer</span>
+            <strong id="timerDisplay" class="pomo-time">25:00</strong>
+          </div>
+          <div class="pomo-actions">
+            <button id="timerToggle" class="btn btn-primary" type="button">Start</button>
+            <button id="timerReset" class="btn btn-ghost" type="button">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-strip" id="statsStrip" aria-label="Board summary"></section>
+
+      <section class="board" id="kanbanBoard" aria-label="Kanban columns">
+        <div class="column" data-status="backlog">
+          <header class="column-head">
+            <h2>Backlog</h2>
+            <span class="count-pill" data-count="backlog">0</span>
+          </header>
+          <div class="dropzone" data-status="backlog"></div>
+        </div>
+
+        <div class="column" data-status="in-progress">
+          <header class="column-head">
+            <h2>In Progress</h2>
+            <span class="count-pill" data-count="in-progress">0</span>
+          </header>
+          <div class="dropzone" data-status="in-progress"></div>
+        </div>
+
+        <div class="column" data-status="review">
+          <header class="column-head">
+            <h2>Review</h2>
+            <span class="count-pill" data-count="review">0</span>
+          </header>
+          <div class="dropzone" data-status="review"></div>
+        </div>
+
+        <div class="column" data-status="done">
+          <header class="column-head">
+            <h2>Done</h2>
+            <span class="count-pill" data-count="done">0</span>
+          </header>
+          <div class="dropzone" data-status="done"></div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

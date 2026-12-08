@@ -1,6 +1,11 @@
-# DevPulse Task Studio
+﻿# DevPulse Task Studio
 
 A local-first Kanban board, sprint tracker, and Pomodoro focus studio built with **HTML5**, **CSS3**, **JavaScript (ES Modules)**, and **Vite**.
+
+
+## Screenshot
+
+![DevPulse Task Studio Screenshot](./docs/screenshot.png)
 
 ## Tech Stack
 

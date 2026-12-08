@@ -2,10 +2,13 @@
 
 A local-first Kanban board, sprint tracker, and Pomodoro focus studio built with **HTML5**, **CSS3**, **JavaScript (ES Modules)**, and **Vite**.
 
-
-## Screenshot
+## Screenshot & UI Walkthrough
 
 ![DevPulse Task Studio Screenshot](./docs/screenshot.png)
+
+- **Top Toolbar**: Filter cards instantaneously by title or `#tag`, filter by priority (`High`, `Medium`, `Low`), switch between dark and light themes, or export/import the entire board as JSON.
+- **Quick-Add Bar & Focus Timer**: Add new tasks directly into `Backlog` and run a built-in `25:00` Pomodoro countdown timer beside the board.
+- **4-Column Drag-and-Drop Board**: Drag task cards across `Backlog`, `In Progress`, `Review`, and `Done` with automatic `localStorage` persistence and live summary counters.
 
 ## Tech Stack
 
@@ -16,30 +19,6 @@ A local-first Kanban board, sprint tracker, and Pomodoro focus studio built with
 | Logic | Vanilla JavaScript (ES2022 Modules, HTML5 Drag & Drop API) |
 | Persistence | Browser `localStorage` + JSON Import / Export |
 | Tooling | Vite 6 |
-
-## Features
-
-- **4-Column Kanban Board** (`Backlog`, `In Progress`, `Review`, `Done`) with drag-and-drop transitions
-- **Instant Filtering** by keyword, `#tag`, and priority (`High`, `Medium`, `Low`)
-- **Built-in 25-Minute Pomodoro Timer** for deep-work sessions
-- **Theme Switcher** with persistent dark and light color palettes
-- **JSON Backup** for exporting and re-importing task boards
-
-## Project Structure
-
-```text
-devpulse-task-studio/
-├── docs/
-│   └── ARCHITECTURE.md
-├── src/
-│   ├── styles/
-│   │   └── main.css
-│   ├── main.js
-│   └── store.js
-├── index.html
-├── package.json
-└── README.md
-```
 
 ## Getting Started
 
